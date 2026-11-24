@@ -1,5 +1,6 @@
 import menu
 import datetime
+import ast
 
 
 def order(phone):
@@ -135,38 +136,46 @@ def login():
 
 
 def confirm_order(order):
-    # read items into all items
-    # grab date time stamp from order
-    # for loop to check which line matches date time stamp
-    # when that is found we assign the index to my_index
-    # break apart order and display numbered items
-    # ask user if it is good or if they need to make changes
-    # make changes as needed
-    # if changes happen we need to update the dictionary line and rewrite the dictionary to the file
-
-    # cancel order - delete in crud
-    pass
+    correct = display_order(order)
+    print(correct)
 
 
 def display_order(order):
-    # split order on :
-    # copy the split items from menu same thing
-    # cycle through printing the formatted reciept
-    # add 20 minutes to the current time and tell them it will be ready for pickup at that time
+    my_order = order.split("*")
+
+    stamp = str(my_order[0].strip())
+
     order_items = {}
+    count = 0
     try:
         with open("Python_2026\\final\\orders.txt", "r") as file:
             for line_number, line in enumerate(file, start=1):
                 if not line.strip():
                     continue
-                print(line)
                 category, separator, detail = line.partition("*")
 
-                category = category.strip()
-                detail = detail.strip()
-                order_items[category] = detail
-        print(order_items)
+                category = str(category.strip())
+                if category == stamp:
+                    print("match")
+                    detail = detail.strip()
+                    items = ast.literal_eval(detail)
+                    for item in items:
+                        print(item)
+                else:
+                    continue
 
+                order_items[category] = detail
+                correct = input(
+                    "would you like to continue with this order as is(y/n)"
+                ).upper()
+                if correct == "Y":
+                    return correct
+                else:
+                    correct = input(
+                        "would you like to \n1.  change \nor \n2.  cancel?  \nenter 1 or 2:  "
+                    )
+                    # todo validate
+                    return correct
     except FileNotFoundError:
         print(f"Menu file not found: {"Python_2026\\final\\orders.txt"}")
         return order_items
@@ -174,7 +183,6 @@ def display_order(order):
 
 def main():
     phone, name = login()
-
     my_order = order(phone)
     confirm_order(my_order)
     # display_order(my_order)

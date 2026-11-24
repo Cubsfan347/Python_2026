@@ -11,7 +11,6 @@ ASSIGNMENT 12A: THE CONFIGURABLE MENU & AUDITOR
 -----------------------------------------------------------------------
 """
 
-
 from pathlib import Path
 
 
@@ -22,14 +21,14 @@ def read_menu():
             for line_number, line in enumerate(file, start=1):
                 if not line.strip():
                     continue
-                print(line)
+                # print(line)
                 category, separator, detail = line.partition(":")
                 if not separator:
                     raise ValueError(f"Invalid menu entry on line {line_number}.")
                 category = category.strip()
                 detail = detail.strip()
                 menu_items[category] = detail
-                print(menu_items)
+                # print(menu_items)
         return menu_items
     except FileNotFoundError:
         print(f"Menu file not found: {Path(__file__).with_name('menu.txt')}")
@@ -37,7 +36,7 @@ def read_menu():
 
 
 def split_into_variables(menu_items):
-    print(menu_items)
+    # print(menu_items)
     sizes = menu_items.get("SIZES")
     cheeses = menu_items.get("CHEESES")
     condiments = menu_items.get("CONDIMENTS")
