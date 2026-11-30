@@ -17,19 +17,19 @@ def order(phone):
         menu.split_into_variables(menu_items)
     )
     while True:
-        print(f"while true {sizes}")
+
         my_length = menu.print_sizes(sizes)
         try:
             size = int(input("please enter the number of what size you would like:  "))
-            if size < 1 or size > 3:
-                print("enter number between 1 and 3")
+            if size < 1 or size > my_length:
+                print(f"enter number between 1 and {my_length}")
                 continue
             else:
-                print(sizes)
+
                 sizes = sizes.split(",")
                 # left off here
                 order.append(sizes[size - 1])
-                print(f"order  {order}")
+
                 break
         except ValueError:
             print("enter number between 1 and 3")
@@ -160,44 +160,52 @@ def display_order(order_record):
 
                 category = str(category.strip())
                 if category == stamp:
-
                     detail = detail.strip()
+
+                    order_items[category] = detail
                     items = ast.literal_eval(detail)
                     for item in items:
                         print(item)
                 else:
                     continue
 
-        order_items[category] = detail
-        correct = input("would you like to continue with this order as is(y/n)").upper()
-        if correct == "Y":
-            print("your order will be ready in 20 minutes")
+            correct = input(
+                "would you like to continue with this order as is(y/n)"
+            ).upper()
+            if correct == "Y":
+                print("your order will be ready in 20 minutes")
 
-            return order_items
+                return order_items
 
-        else:
-            while True:
-                correct = input(
-                    "would you like to \n1.  change \nor \n2.  cancel?  \nenter 1 or 2:  "
-                )
-
-                if correct == "1":
-
-                    phone = ast.literal_eval(order_items[category])
-
-                    my_phone = phone[0]
-                    all_orders.pop()
-                    order_items = order(my_phone)
-                    print("your order has been updated")
-                    return order_items
-                elif correct == "2":
-                    all_orders.pop()
-                    return "order was canceled"
-                else:
-                    print(
-                        "Please enter 1 if you want to change your order. Or enter 2 if you want to delete it."
+            else:
+                while True:
+                    correct = input(
+                        "would you like to \n1.  change \nor \n2.  cancel?  \nenter 1 or 2:  "
                     )
-                    continue
+
+                    if correct == "1":
+
+                        phone = ast.literal_eval(order_items[category])
+
+                        my_phone = phone[0]
+                        all_orders.pop()
+                        with open("Python_2026\\final\\orders.txt", "w") as file:
+                            for saved_line in all_orders:
+                                file.write(saved_line)
+                        order_items = order(my_phone)
+                        print("your order has been updated")
+                        return order_items
+                    elif correct == "2":
+                        all_orders.pop()
+                        with open("Python_2026\\final\\orders.txt", "w") as file:
+                            for saved_line in all_orders:
+                                file.write(saved_line)
+                        return "order was canceled"
+                    else:
+                        print(
+                            "Please enter 1 if you want to change your order. Or enter 2 if you want to delete it."
+                        )
+                        continue
     except FileNotFoundError:
         print("File not found. Please create an order.")
         return order_items
