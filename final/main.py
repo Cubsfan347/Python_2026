@@ -137,14 +137,17 @@ def login():
 
 def confirm_order(order):
     correct = display_order(order)
+    timestamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     print(correct)
+    with open("Python_2026\\final\\recipt.txt", "w") as file:
+        file.write(f"{timestamp}*{correct}\n")
 
 
-def display_order(order):
-    my_order = order.split("*")
+def display_order(order_record):
+    my_order = order_record.split("*")
 
     stamp = str(my_order[0].strip())
-
+    all_orders = []
     order_items = {}
     count = 0
     try:
@@ -152,11 +155,12 @@ def display_order(order):
             for line_number, line in enumerate(file, start=1):
                 if not line.strip():
                     continue
+                all_orders.append(line)
                 category, separator, detail = line.partition("*")
 
                 category = str(category.strip())
                 if category == stamp:
-                    print("match")
+
                     detail = detail.strip()
                     items = ast.literal_eval(detail)
                     for item in items:
@@ -164,20 +168,42 @@ def display_order(order):
                 else:
                     continue
 
-                order_items[category] = detail
+        order_items[category] = detail
+        correct = input("would you like to continue with this order as is(y/n)").upper()
+        if correct == "Y":
+            print("your order will be ready in 20 minutes")
+
+            return order_items
+
+        else:
+            while True:
                 correct = input(
-                    "would you like to continue with this order as is(y/n)"
-                ).upper()
-                if correct == "Y":
-                    return correct
+                    "would you like to \n1.  change \nor \n2.  cancel?  \nenter 1 or 2:  "
+                )
+
+                if correct == "1":
+
+                    phone = ast.literal_eval(order_items[category])
+
+                    my_phone = phone[0]
+                    all_orders.pop()
+                    order_items = order(my_phone)
+                    print("your order has been updated")
+                    return order_items
+                elif correct == "2":
+                    all_orders.pop()
+                    return "order was canceled"
                 else:
-                    correct = input(
-                        "would you like to \n1.  change \nor \n2.  cancel?  \nenter 1 or 2:  "
+                    print(
+                        "Please enter 1 if you want to change your order. Or enter 2 if you want to delete it."
                     )
-                    # todo validate
-                    return correct
+                    continue
     except FileNotFoundError:
-        print(f"Menu file not found: {"Python_2026\\final\\orders.txt"}")
+        print("File not found. Please create an order.")
+        return order_items
+
+    except Exception as e:
+        print(e)
         return order_items
 
 
@@ -185,7 +211,6 @@ def main():
     phone, name = login()
     my_order = order(phone)
     confirm_order(my_order)
-    # display_order(my_order)
 
 
 main()
