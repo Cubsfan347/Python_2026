@@ -33,7 +33,7 @@ def order(phone):
 
                 break
         except ValueError:
-            print("enter number between 1 and {size -1}")
+            print(f"enter number between 1 and {size -1}")
             continue
 
     while True:
