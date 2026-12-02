@@ -21,6 +21,7 @@ def order(phone):
         my_length = menu.print_sizes(sizes)
         try:
             size = int(input("please enter the number of what size you would like:  "))
+            size = size.strip()
             if size < 1 or size > my_length:
                 print(f"enter number between 1 and {my_length}")
                 continue
@@ -32,7 +33,7 @@ def order(phone):
 
                 break
         except ValueError:
-            print("enter number between 1 and 3")
+            print("enter number between 1 and {size -1}")
             continue
 
     while True:
@@ -139,7 +140,7 @@ def confirm_order(order):
     correct = display_order(order)
     timestamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     print(correct)
-    with open("Python_2026\\final\\recipt.txt", "w") as file:
+    with open("Python_2026\\final\\reciept.txt", "w") as file:
         file.write(f"{timestamp}*{correct}\n")
 
 
@@ -185,7 +186,7 @@ def display_order(order_record):
 
                     if correct == "1":
 
-                        phone = ast.literal_eval(order_items[category])
+                        phone = ast.literal_eval(order_items[stamp])
 
                         my_phone = phone[0]
                         all_orders.pop()
@@ -221,4 +222,5 @@ def main():
     confirm_order(my_order)
 
 
-main()
+if __name__ == "__main__":
+    main()

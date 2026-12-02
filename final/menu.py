@@ -1,6 +1,6 @@
 """
 -----------------------------------------------------------------------
-ASSIGNMENT 12A: THE CONFIGURABLE MENU & AUDITOR
+ASSIGNMENT 13B: THE CONFIGURABLE MENU & AUDITOR
 -----------------------------------------------------------------------
 [ ] 1. Header Docstring included.
 [ ] 2. PHASE 1: External menu_config.txt file created in workspace.
